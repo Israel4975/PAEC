@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sintaxis Solution - Taller Automotriz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Roboto', sans-serif; margin:0; padding:0; background:#f4f4f4; }
+        header { background:#0d6efd; color:white; padding:20px 0; text-align:center; position:sticky; top:0; z-index:1000; }
+        nav a { color:white; margin:0 15px; text-decoration:none; font-weight:bold; }
+        nav a:hover { text-decoration:underline; }
+        .banner { text-align:center; padding:50px 20px; background:#0b5ed7; color:white; }
+        .container { max-width:1200px; margin:20px auto; padding:20px; }
+        h2 { color:#0d6efd; margin-bottom:20px; }
+        .services { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; }
+        .service-card { background:white; padding:20px; border-radius:10px; box-shadow:0 2px 8px rgba(0,0,0,0.1); transition: transform 0.2s; }
+        .service-card:hover { transform: scale(1.05); }
+        form { background:white; padding:20px; border-radius:10px; box-shadow:0 2px 8px rgba(0,0,0,0.1); }
+        form input, form select { width:100%; padding:10px; margin:10px 0; border-radius:5px; border:1px solid #ccc; }
+        button { background:#0d6efd; color:white; padding:10px 20px; border:none; border-radius:5px; cursor:pointer; margin-top:10px; }
+        button:hover { background:#084298; }
+        footer { background:#0d6efd; color:white; text-align:center; padding:20px; margin-top:20px; }
+        .notification { background:#d1e7dd; color:#0f5132; padding:15px; border-radius:5px; margin-top:20px; display:none; }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <h1>Sintaxis Solution</h1>
+        <p>Codificamos tu futuro línea por línea</p>
+        <nav>
+            <a href="#home">Inicio</a>
+            <a href="#services">Servicios</a>
+            <a href="#agenda">Agenda</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <!-- Banner -->
+    <section class="banner" id="home">
+        <h2>Bienvenido a Sintaxis Solution</h2>
+        <p>Tu taller confiable para mantenimiento automotriz. Agenda tu cita fácil y rápido.</p>
+    </section>
+
+    <!-- Catálogo de servicios -->
+    <div class="container" id="services">
+        <h2>Servicios Ofrecidos</h2>
+        <div class="services">
+            <div class="service-card">
+                <h3>Cambio de Aceite</h3>
+                <p>Revisión y cambio de aceite según tipo de motor y vehículo.</p>
+                <p>Duración: 30 min | Precio: $500</p>
+            </div>
+            <div class="service-card">
+                <h3>Cambio de Amortiguadores</h3>
+                <p>Reemplazo de amortiguadores delanteros, traseros o ambos.</p>
+                <p>Duración: 60 min | Precio: $1200</p>
+            </div>
+            <div class="service-card">
+                <h3>Cambio de Filtro de Gasolina</h3>
+                <p>Reemplazo del filtro según ubicación y tipo de conexión.</p>
+                <p>Duración: 45 min | Precio: $400</p>
+            </div>
+            <div class="service-card">
+                <h3>Cambio de Líquido de Frenos</h3>
+                <p>Mantenimiento y purgado del sistema de frenos.</p>
+                <p>Duración: 40 min | Precio: $350</p>
+            </div>
+            <div class="service-card">
+                <h3>Cambio de Balatas</h3>
+                <p>Reemplazo de pastillas de freno según tipo de disco o tambor.</p>
+                <p>Duración: 50 min | Precio: $450</p>
+            </div>
+            <div class="service-card">
+                <h3>Revisión Eléctrica</h3>
+                <p>Diagnóstico de batería, alternador, luces y sensores.</p>
+                <p>Duración: 30 min | Precio: $300</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Registro y agenda -->
+    <div class="container" id="agenda">
+        <h2>Registrar Cliente y Agendar Cita</h2>
+        <form id="appointmentForm" method="post" action="process_appointment.php">
+            <input type="text" id="clienteNombre" name="clienteNombre" placeholder="Nombre del Cliente" required>
+            <input type="email" id="clienteEmail" name="clienteEmail" placeholder="Correo Electrónico" required>
+            <input type="tel" id="clienteTelefono" name="clienteTelefono" placeholder="Teléfono" required>
+            <input type="text" id="vehiculoMarca" name="vehiculoMarca" placeholder="Marca del Vehículo" required>
+            <input type="text" id="vehiculoModelo" name="vehiculoModelo" placeholder="Modelo" required>
+            <input type="number" id="vehiculoAno" name="vehiculoAno" placeholder="Año" required>
+            <select id="tipoMotor" name="tipoMotor" required>
+                <option value="">Tipo de Motor</option>
+                <option value="gasolina">Gasolina</option>
+                <option value="diesel">Diésel</option>
+                <option value="hibrido">Híbrido</option>
+            </select>
+            <input type="text" id="vehiculoVIN" name="vehiculoVIN" placeholder="VIN" required>
+            <select id="servicio" name="servicio" required>
+                <option value="">Selecciona Servicio</option>
+                <option value="aceite">Cambio de Aceite</option>
+                <option value="amortiguadores">Cambio de Amortiguadores</option>
+                <option value="filtro">Cambio de Filtro de Gasolina</option>
+                <option value="frenos">Cambio de Líquido de Frenos</option>
+                <option value="balatas">Cambio de Balatas</option>
+                <option value="revision">Revisión Eléctrica</option>
+            </select>
+            <input type="date" id="fechaCita" name="fechaCita" required>
+            <input type="time" id="horaCita" name="horaCita" required>
+            <button type="submit">Registrar y Agendar Cita</button>
+        </form>
+        <div class="notification" id="notification"></div>
+    </div>
+
+    <!-- Contacto -->
+    <div class="container" id="contacto">
+        <h2>Contacto</h2>
+        <p>Email: contacto@sintaxissolution.com</p>
+        <p>Teléfono: +52 123 456 7890</p>
+        <p>Dirección: Calle Ejemplo 123, Ciudad, México</p>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Sintaxis Solution. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        const form = document.getElementById('appointmentForm');
+        const notification = document.getElementById('notification');
+
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            // Obtener datos
+            const nombre = document.getElementById('clienteNombre').value;
+            const servicio = document.getElementById('servicio').value;
+            const motor = document.getElementById('tipoMotor').value;
+
+            // Determinar insumos según tipo de motor y servicio
+            let insumos = '';
+            if(servicio === 'aceite') {
+                if(motor === 'gasolina') insumos = 'Aceite 5W-30 sintético, Filtro de aceite';
+                else if(motor === 'diesel') insumos = 'Aceite 5W-40 diesel, Filtro de aceite';
+                else insumos = 'Aceite híbrido, Filtro de aceite';
+            } else if(servicio === 'amortiguadores') {
+                insumos = 'Amortiguadores compatibles, tornillería';
+            } else if(servicio === 'filtro') {
+                insumos = 'Filtro de gasolina, herramientas de desconexión';
+            } else if(servicio === 'frenos') {
+                insumos = 'Líquido de frenos, llave de purga';
+            } else if(servicio === 'balatas') {
+                insumos = 'Balatas, grasa de frenos';
+            } else if(servicio === 'revision') {
+                insumos = 'Multímetro, scanner OBD2';
+            }
+
+            // Enviar al servidor (process_appointment.php) usando Fetch API
+            try {
+                const formData = new FormData(form);
+                // agregar insumos calculados al envío
+                formData.append('insumos', insumos);
+
+                const resp = await fetch(form.action, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await resp.json();
+                if(resp.ok && data.success) {
+                    notification.style.display = 'block';
+                    notification.innerHTML = `Cita registrada para ${nombre} en el servicio "${servicio}".<br>Insumos recomendados: ${insumos}<br>ID de cita: ${data.id}`;
+                    form.reset();
+                } else {
+                    notification.style.display = 'block';
+                    notification.style.background = '#f8d7da';
+                    notification.style.color = '#842029';
+                    notification.innerHTML = 'Ocurrió un error al registrar la cita. ' + (data.error || '');
+                }
+            } catch (err) {
+                notification.style.display = 'block';
+                notification.style.background = '#f8d7da';
+                notification.style.color = '#842029';
+                notification.innerHTML = 'Error de conexión con el servidor.';
+                console.error(err);
+            }
+        });
+    </script>
+</body>
+</html>
